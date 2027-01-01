@@ -10,7 +10,7 @@
 
 ## Quark Backpack Plus
 
-A lightweight Minecraft 1.21.1 NeoForge mod that adds two practical features to Quark's backpack:
+A lightweight Minecraft 1.21.1 NeoForge mod that adds three practical features to Quark's backpack:
 
 - **Equip to Curios "Back" slot** – No longer occupies the chestplate slot.
 - **Open shulker boxes directly from backpack** – More convenient without moving items to inventory.
