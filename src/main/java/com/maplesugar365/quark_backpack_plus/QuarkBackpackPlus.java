@@ -1,6 +1,7 @@
 package com.maplesugar365.quark_backpack_plus;
 
 import com.maplesugar365.quark_backpack_plus.curios.QuarkBackpackCuriosRenderer;
+import com.maplesugar365.quark_backpack_plus.network.BackpackSlotSyncPayload;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -16,6 +17,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.violetmoon.quark.addons.oddities.inventory.slot.BackpackSlot;
 import org.violetmoon.quark.addons.oddities.module.BackpackModule;
 import org.violetmoon.quark.base.handler.SimilarBlockTypeHandler;
@@ -29,6 +31,11 @@ public class QuarkBackpackPlus {
 
     public QuarkBackpackPlus(IEventBus bus) {
         bus.addListener(this::clientSetup);
+        bus.addListener(this::registerPayloads);
+    }
+
+    public void registerPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToClient(BackpackSlotSyncPayload.TYPE, BackpackSlotSyncPayload.STREAM_CODEC, BackpackSlotSyncPayload::handle);
     }
 
     public void clientSetup(FMLClientSetupEvent event) {

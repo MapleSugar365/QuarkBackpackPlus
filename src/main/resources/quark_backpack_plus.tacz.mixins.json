@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.maplesugar365.quark_backpack_plus.mixin.tacz",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.maplesugar365.quark_backpack_plus.mixin.TaczMixinPlugin",
+  "mixins": [
+    "AbstractGunItemMixin",
+    "LivingEntityShootMixin",
+    "ModernKineticGunScriptAPIMixin"
+  ],
+  "client": [
+    "ClientAmmoCountMixin",
+    "GunAnimationStateContextMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

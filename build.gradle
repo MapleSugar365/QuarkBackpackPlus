@@ -133,6 +133,10 @@ dependencies {
     implementation "maven.modrinth:zeta:${zeta_version}"
     implementation "maven.modrinth:quark:${quark_version}"
     implementation "maven.modrinth:quark-oddities:${quark_oddities_version}"
+    compileOnly "maven.modrinth:timeless-and-classics-zero:${timeless_and_classics_zero_version}"
+    if (project.hasProperty("withTacz")) {
+        localRuntime "maven.modrinth:timeless-and-classics-zero:${timeless_and_classics_zero_version}"
+    }
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
